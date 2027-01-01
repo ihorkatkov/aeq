@@ -1,0 +1,6 @@
+Preamp: -4.5 dB
+Filter 1: ON PK Fc 150 Hz Gain -1.6 dB Q 1.10
+Filter 2: ON PK Fc 1150 Hz Gain -0.8 dB Q 1.10
+Filter 3: ON PK Fc 2450 Hz Gain 2.4 dB Q 1.15
+Filter 4: ON PK Fc 3850 Hz Gain 1.2 dB Q 1.70
+Filter 5: ON PK Fc 8450 Hz Gain -0.9 dB Q 2.00

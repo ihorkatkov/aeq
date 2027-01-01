@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="data:image/png;base64,@@ICON@@">
+<title>AEQ · Blind A/B</title>
+<style>
+*{box-sizing:border-box}
+[hidden],#errors:empty{display:none!important}
+:root{color-scheme:dark;--white:#f5f6fa;--muted:#acb0bf;--edge:rgba(255,255,255,.10);--glass:rgba(255,255,255,.04)}
+body{margin:0;background:#0a0b0e;color:var(--white);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em}
+main{width:min(720px,100%);margin:clamp(0px,5vh,64px) auto;padding:20px 30px;background:radial-gradient(ellipse at 2% 0%,#202532,transparent 58%),linear-gradient(145deg,#0e1015,#0a0b0e 85%);border:1px solid var(--edge);border-radius:26px;box-shadow:0 24px 70px #0005}
+header,.row,.logo,.actions,footer,.files{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.logo{gap:7px;font-size:15px;letter-spacing:.16em;font-weight:650}
+.logo img{margin-left:-4px}
+small,.hint,footer,#message,#round{font-size:13px;color:var(--muted)}
+#phase,header small{color:#d5d9e3;font-weight:550}
+#phase{font-size:14px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4.7vw,34px);line-height:1.16;font-weight:620;letter-spacing:-.042em;margin-bottom:8px}
+h2{font-size:17px;font-weight:560;letter-spacing:-.025em;margin-bottom:12px}
+p{color:#bdc1ce}
+section{margin-top:22px}
+.box,button,input,select,textarea{border:1px solid var(--edge);background:var(--glass);box-shadow:inset 0 1px #ffffff08;border-radius:13px}
+.box{padding:20px;margin:20px 0;border-radius:20px}
+button,input,select,textarea{color:inherit;font:inherit;min-width:0}
+button,select{cursor:pointer}
+button,input,select{padding:11px 15px;min-height:44px}
+button{font-weight:550;font-size:15px;background:linear-gradient(#ffffff12,#ffffff08)}
+button:hover:enabled{border-color:#ffffff52;background-color:#ffffff0b}
+button:active:enabled{transform:scale(.986)}
+button:disabled{opacity:.42;cursor:default}
+.primary{color:#101117;background:linear-gradient(#f8faff,#cbd0dc);border-color:#ffffff50}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c1d9ff;outline-offset:3px}
+label{display:block;color:#ced1dc;font-size:14px;min-width:0}
+input,select{display:block;width:100%;margin-top:7px;background:#0e1015;color:var(--white);font-size:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.wide{width:100%}
+.hint{margin-top:10px}
+.files,.actions{flex-wrap:wrap}
+#selection{flex:1;min-width:120px;overflow-wrap:anywhere}
+#round,#position,dd{font-variant-numeric:tabular-nums}
+#progress,#wave{display:flex;align-items:center;gap:4px}
+#progress{margin:10px 0 24px}
+#progress i{height:4px;background:#ffffff20;border-radius:4px;flex:1}
+#progress .done{background:#9299ab}
+#progress .now{background:white;box-shadow:0 0 8px #c4d6ff66}
+#listen,#choices{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+#listen{margin:17px 0 12px}
+#listen button{display:grid;place-items:center;gap:5px;padding:20px 8px;border-radius:20px;background:linear-gradient(150deg,#ffffff0e,#ffffff04);color:#dadde5}
+#listen b{font-size:44px;line-height:1.1;letter-spacing:-.045em;font-weight:560}
+#listen span{font-size:14px;color:var(--muted)}
+#listen button[aria-pressed=true]{color:white;border-color:#cddaff99;background:radial-gradient(ellipse at top,#aabfea2b,transparent 85%),linear-gradient(145deg,#ffffff19,#ffffff07);box-shadow:inset 0 1px 1px #ffffff33,0 6px 24px #0003}
+#listen [aria-pressed=true] span{color:#e0e8ff}
+#listen [aria-pressed=true] span:before{content:"";display:inline-block;width:6px;height:6px;vertical-align:middle;border-radius:50%;background:#c9dcff;box-shadow:0 0 9px #9cbcffaa;margin-right:7px}
+.player{margin:0 0 22px;padding:14px 16px}
+#track{font-weight:560;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .row{margin-top:8px}
+#transport{min-width:80px;padding:7px 10px;border-radius:22px;background:#ffffff0b;color:var(--white)}
+#wave{flex:1;gap:3px;min-width:0}
+#wave i{flex:1;border-radius:3px;background:#484c59}
+#wave i.on{background:#d7e3fb}
+#position{min-width:42px;text-align:right;font-size:14px;color:#c5cada}
+#choices{grid-template-columns:1fr 1.3fr 1fr}
+#choices button{padding:11px 4px}
+#choices button:enabled{background:linear-gradient(#ffffff23,#ffffff10);border-color:#ffffff32;font-weight:600}
+#choices button:enabled:hover{border-color:#cfddff99}
+@media (pointer:coarse),(max-width:550px){#trial small{display:none}#cancel{margin-left:auto}}
+#message{margin:10px 0 0}
+#errors{color:#ffbcb7;overflow-wrap:anywhere}
+#profile{margin:0;display:grid;grid-template-columns:1fr auto;gap:9px}
+dt{color:#c3c6d0}dd{text-align:right;margin:0}
+#headphones{color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}
+#copytxt{resize:vertical;display:block;width:100%;padding:12px;margin-top:12px;font-size:14px}
+.actions{margin-top:18px}
+.light{background:none;border:none;box-shadow:none;padding:6px;color:#ccd1df}
+footer{margin-top:22px;border-top:1px solid var(--edge);padding-top:14px}
+@media(max-width:720px){main{margin:0;border-radius:0;border:none;min-height:100vh;padding:18px}#choices{gap:7px}#choices button{font-size:14px}.row{gap:8px}#wave{gap:1px}.fields{grid-template-columns:1fr}.player,.box{padding:14px}footer{font-size:12px;flex-wrap:wrap}}
+@media(max-width:390px){#choices{grid-template-columns:1fr 1.5fr 1fr}#choices button{font-size:13px}#listen button{padding:13px 6px}#transport{min-width:60px;font-size:13px}#listen b{font-size:36px}}
+details{margin:16px 0;color:#ced1dc}summary{cursor:pointer}details label{margin-top:12px}
+textarea{width:100%;padding:10px;display:block;margin-top:8px}input[type=range]{padding:0;accent-color:#cddaff}
+#verdict,#errors,#profile dd{overflow-wrap:anywhere}#verifyNote{margin:12px 0}#profile{grid-template-columns:auto minmax(0,1fr)}
+</style></head>
+<body><main>
+<header><div class="logo"><img id="logo" width="38" height="38" alt="" src="data:image/png;base64,@@ICON@@">AEQ</div><small>Blind A/B</small></header>
+<section id="setup">
+<h1>Find your headphone sound</h1>
+<p>Compare two settings on the same ten seconds of music. Make 18 choices, then preview any changes on three fresh clips. Boost stays fixed.</p>
+<div class="box">
+<div class="files"><button id="pick">Choose tracks</button><input id="files" hidden type="file" multiple accept="audio/*,.wav,.mp3,.flac,.m4a"><small id="selection">Choose up to three stereo files, such as WAV or MP3.</small></div>
+<p class="hint">Use one track of at least 60 seconds, two of 40 seconds each, or three of 20 seconds each.</p>
+<div class="fields">
+<label>Confirm current headphones<input id="device" maxlength="60" placeholder="Type the output you are using" autocomplete="off"></label>
+<label>Starting preset<select id="base"><option value="flat">Flat</option><option value="clarity">Clarity</option><option value="deep">Deep</option><option value="airpods">AirPods Pro</option><option value="sony">Sony WH-1000XM</option></select></label>
+</div>
+<details><summary>Use a saved Tone</summary>
+<label>Paste your current Mac profile JSON to override the preset<textarea id="saved" rows="3"></textarea></label></details>
+<details><summary>Optional · Verify on new music</summary>
+<label>Reserve at least three other stereo recordings now<input type="file" id="held" accept="audio/*,.wav,.flac" multiple></label>
+<p class="hint">Use different recordings with quiet passages, builds and peaks. Reserve four ten-second clips per section. Renamed files do not count. Avoid other edits of the same recording.</p></details>
+<button id="begin" class="primary wide" disabled>Start blind test</button>
+</div>
+<p class="hint">Turn off system EQ and other effects first. Keep the same headphones and a comfortable volume throughout.</p>
+</section>
+<section id="trial" hidden>
+<div class="row"><span id="phase"></span><span id="round"></span></div>
+<div id="progress" aria-hidden="true"></div>
+<h1>Which sounds better?</h1>
+<p>Switch A and B without restarting the loop.</p>
+<div id="listen">
+<button id="hearA" aria-pressed="false"><b>A</b><span id="stateA">Listen</span></button>
+<button id="hearB" aria-pressed="false"><b>B</b><span id="stateB">Listen</span></button>
+</div>
+<div class="box player">
+<div id="track"></div>
+<div class="row"><button id="transport">Play</button><div id="wave" aria-hidden="true"></div><span id="position">0.0 s</span></div>
+</div>
+<label>Playback attenuation <output id="volumeValue">−12 dB</output><input id="volume" type="range" min="-36" max="0" value="-12"></label>
+<div id="choices">
+<button id="preferA" disabled>Prefer A</button><button id="tie" disabled>No preference</button><button id="preferB" disabled>Prefer B</button>
+</div>
+<p id="message" aria-live="polite"></p>
+<div class="row"><small>A / B to switch · Space to pause</small><button class="light" id="cancel">End test</button></div>
+</section>
+<section id="result" hidden>
+<div id="headphones"></div><h1 id="summary"></h1><p id="verdict"></p>
+<p class="hint" id="verifyNote"></p><button class="wide primary" id="verify">Verify on 12 new clips</button>
+<div class="box"><h2>Current → Candidate</h2><dl id="profile"></dl><div class="actions">
+<button id="keep">Keep current</button><button id="choose">Use candidate</button></div>
+<p id="selected"></p><div class="actions"><button class="primary" id="copy">Copy profile</button><button id="export">Download profile</button>
+</div><textarea hidden readonly id="copytxt" aria-label="Profile JSON"></textarea></div>
+<p class="hint">Only eight Tone settings transfer. Lower the volume on the same Mac output. Choose <strong>Paste tuning</strong> to preview. Restore discards a draft. In System, Undo save then Restore recovers a replaced output profile. First saves and Library track saves have no Undo save. Keep a copy of the old values before saving.</p>
+<div class="box"><h2>Loudness &amp; comfort</h2>
+<p class="hint">Audition the selected profile without A/B matching. Start low. Manual Boost can limit peaks and changes the exported Tone. It does not change your blind result.</p>
+<label>Boost <output id="boostValue"></output><input type="range" id="boost" min="0" max="1" step=".01"></label>
+<label>Listening only <output id="comfortValue">−18 dB</output><input type="range" id="comfort" min="-36" max="0" value="-18"></label>
+<div class="actions"><button id="quiet">Quiet</button><button id="build">Build</button><button id="peak">Peak</button><button id="stop">Stop</button></div>
+<p id="audition" class="hint" aria-live="polite"></p></div>
+<div class="actions"><button id="log">Download session</button><button id="restart" class="light">Start over</button></div>
+<p class="hint">The session includes your headphone name, comparisons, choices and results. Audio and track names stay out of the report.</p>
+</section>
+<button id="resumeRoute" hidden>Confirm original output and resume</button>
+<div id="errors" class="box" role="alert"></div>
+<footer><span>Audio stays on this device</span><span>AEQ DSP · Offline</span></footer>
+</main>
+<script>
+@@RENDER@@
+@@SESSION@@
+const aeqWasm='@@WASM@@';
+@@APP@@
+</script>
+<template><pre>@@NOTICES@@</pre></template>
+</body></html>

@@ -1,0 +1,21 @@
+[Unit]
+Description=AEQ private library
+After=network.target
+
+[Service]
+User=aeq
+Group=aeq
+StateDirectory=aeq-library
+StateDirectoryMode=0700
+EnvironmentFile=/etc/aeq-library.env
+ExecStart=/usr/bin/python3 -I /opt/aeq/Server/library.py --root /var/lib/aeq-library serve
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
